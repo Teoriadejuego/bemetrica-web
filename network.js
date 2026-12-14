@@ -53,12 +53,43 @@
  function sync(){
   cancelAnimationFrame(frame);last=0;
   button.hidden=false;
-  const label=playing?'Pausar animación':'Reproducir animación';
+  const label=english?(playing?'Pause animation':'Play animation'):playing?'Pausar animación':'Reproducir animación';
   button.title=label;button.setAttribute('aria-label',label);
   button.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(playing?'M4 3h4v14H4ZM12 3h4v14h-4Z':'M5 2L18 10L5 18Z')+'"/></svg>';
   if(!modal.open&&playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
  }
- const cases=[
+ const english=document.documentElement.lang==='en-GB';
+ const cases=english?[
+  ['Healthcare','What gets lost at shift handover?',
+   'In a hospital simulation, BEMetrica would randomly assign one of two handover formats. The incoming team would need to identify three outstanding tasks in each mock report.',
+   'Handovers where all three tasks were identified','Free-text report',62,'Report with a checklist',84,
+   'Test the checklist across more shifts and measure how long each handover takes.'],
+  ['Banking','Do customers know when a fee applies?',
+   'We would show two versions of a sample agreement to comparable groups. Each person would identify when they would have to pay a fee and explain their reasoning.',
+   'People who identified every situation correctly','Original clause',46,'Clause with examples',73,
+   'Rewrite the parts that cause the most confusion and test the new wording with readers of different ages.'],
+  ['Manufacturing','Do ideas from the shop floor reach the engineering team?',
+   'We would track suggestions from the shop floor to the engineering team, compare two review processes and identify where delays build up.',
+   'Suggestions answered within seven days','Shared inbox',38,'Named contact in each department',67,
+   'Trial a named contact in each department and check whether the quality of replies improves too.'],
+  ['Customer service','Why do customers have to explain the problem twice?',
+   'We would simulate customer enquiries that move from an online chat to a phone call. We would compare calls where the second adviser receives the full chat history with those where they receive a summary of outstanding issues.',
+   'Enquiries where customers had to repeat the issue','Full chat history',57,'Summary of the enquiry',24,
+   'Try summaries for longer enquiries and check whether any important details go missing.'],
+  ['Education · Classroom','Who misses out on a chance to speak in group work?',
+   'In a science lesson, we would compare groups that organise themselves with groups where pupils take turns coordinating, running the experiment and presenting the results.',
+   'Groups where everyone contributes an idea','Pupils choose their roles',49,'Rotating roles',76,
+   'Try rotating roles in another subject and ask pupils whether they feel their ideas influence the final decision.'],
+  ['Children · Public spaces','Who is the park designed for?',
+   'At a council workshop, we would vary the order in which children see two models of the same square. Each child would point out where they could play with someone who prefers a different activity.',
+   'Children who found something to do together','One central court',41,'Several play areas',69,
+   'Set up temporary play areas and observe how children of different ages use them.'],
+  ['Business management','What happens when the person connecting two teams is away?',
+   'BEMetrica would map requests between sales and operations. We would simulate the absence of the person linking the teams and test a second route for coordination.',
+   'Requests resolved on the same day','One point of contact',34,'Two trained contacts',78,
+   'Train a second person for the processes that rely most heavily on a single point of contact.']
+ ]:[
+
   ['Sanidad','¿Qué se pierde en el cambio de turno?',
    'En una simulación hospitalaria, BEMetrica asignaría al azar dos formatos de relevo. El equipo entrante tendría que identificar tres tareas pendientes en cada parte ficticio.',
    'Relevos con las tres tareas identificadas','Parte de texto libre',62,'Parte con lista de tareas',84,
@@ -94,7 +125,7 @@
  function showCase(index){
   current=(index+cases.length)%cases.length;
   const [sector,question,method,metric,a,x,b,y,decision]=cases[current];
-  for(const [id,value] of Object.entries({sector,question,method,metric,decision,position:(current+1)+' de '+cases.length}))by(id).textContent=value;
+  for(const [id,value] of Object.entries({sector,question,method,metric,decision,position:(current+1)+(english?' of ':' de ')+cases.length}))by(id).textContent=value;
   const avatar=portraits[current].el.cloneNode(true);
   avatar.querySelector('.badge').remove();
   avatar.querySelectorAll('circle[r="1.55"]').forEach(el=>el.removeAttribute('transform'));
@@ -104,18 +135,18 @@
   modal.querySelectorAll('.row').forEach((row,i)=>{
    const value=i?y:x;
    row.querySelector('span').textContent=i?b:a;
-   row.querySelector('strong').textContent=value+' %';
+   row.querySelector('strong').textContent=value+(english?'%':' %');
    row.style.setProperty('--value',value+'%');
   });
   modal.scrollTop=0;
  }
  svg.setAttribute('role','group');
- svg.setAttribute('aria-label','Siete ejemplos de aplicación de BEMetrica');
+ svg.setAttribute('aria-label',english?'Seven examples of how BEMetrica could help':'Siete ejemplos de aplicación de BEMetrica');
  by('explore').hidden=false;
  portraits.forEach(({el},i)=>{
   el.setAttribute('role','button');el.setAttribute('tabindex','0');
   el.setAttribute('aria-haspopup','dialog');
-  el.setAttribute('aria-label','Explorar ejemplo de '+cases[i][0]);
+  el.setAttribute('aria-label',(english?'Explore a case study in ':'Explorar ejemplo de ')+cases[i][0]);
   const badge=document.createElementNS(svg.namespaceURI,'g');
   badge.setAttribute('class','badge');
   badge.setAttribute('transform','translate(36 -33)');
