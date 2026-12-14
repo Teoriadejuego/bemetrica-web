@@ -60,64 +60,64 @@
  }
  const english=document.documentElement.lang==='en-GB';
  const cases=english?[
-  ['Healthcare','What gets lost at shift handover?',
-   'In a hospital simulation, BEMetrica would randomly assign one of two handover formats. The incoming team would need to identify three outstanding tasks in each mock report.',
+  ['Healthcare','Does the next shift know what still needs doing?',
+   'We would compare two handover formats in a hospital simulation. Can the incoming team identify all three outstanding tasks more easily with a checklist or a written note?',
    'Handovers where all three tasks were identified','Free-text report',62,'Report with a checklist',84,
-   'Test the checklist across more shifts and measure how long each handover takes.'],
+   'Try the checklist on more shifts and see how much time each handover takes.'],
   ['Banking','Do customers know when a fee applies?',
-   'We would show two versions of a sample agreement to comparable groups. Each person would identify when they would have to pay a fee and explain their reasoning.',
+   'We would give two groups the same terms, one with examples and one without. Each reader would identify when they would pay a fee.',
    'People who identified every situation correctly','Original clause',46,'Clause with examples',73,
-   'Rewrite the parts that cause the most confusion and test the new wording with readers of different ages.'],
-  ['Manufacturing','Do ideas from the shop floor reach the engineering team?',
-   'We would track suggestions from the shop floor to the engineering team, compare two review processes and identify where delays build up.',
+   'Rewrite the parts that cause confusion and try them with readers of different ages.'],
+  ['Manufacturing','Which ideas from the shop floor go unanswered?',
+   'We would track how quickly suggestions get a reply through a shared inbox and compare that with a named contact in each department.',
    'Suggestions answered within seven days','Shared inbox',38,'Named contact in each department',67,
-   'Trial a named contact in each department and check whether the quality of replies improves too.'],
+   'Try a named contact and check whether staff find the replies more useful.'],
   ['Customer service','Why do customers have to explain the problem twice?',
-   'We would simulate customer enquiries that move from an online chat to a phone call. We would compare calls where the second adviser receives the full chat history with those where they receive a summary of outstanding issues.',
+   'When a chat turns into a call, does the adviser need the full conversation or just a summary? We would compare how often customers have to repeat themselves.',
    'Enquiries where customers had to repeat the issue','Full chat history',57,'Summary of the enquiry',24,
-   'Try summaries for longer enquiries and check whether any important details go missing.'],
-  ['Education · Classroom','Who misses out on a chance to speak in group work?',
-   'In a science lesson, we would compare groups that organise themselves with groups where pupils take turns coordinating, running the experiment and presenting the results.',
+   'Try summaries on longer calls and check whether advisers have enough information to resolve the issue.'],
+  ['Education · Classroom','Does everyone get a say in group work?',
+   'In a science lesson, some groups would choose their own roles. Others would take turns leading the experiment and presenting the findings. We would count how many groups hear an idea from every pupil.',
    'Groups where everyone contributes an idea','Pupils choose their roles',49,'Rotating roles',76,
-   'Try rotating roles in another subject and ask pupils whether they feel their ideas influence the final decision.'],
-  ['Children · Public spaces','Who is the park designed for?',
-   'At a council workshop, we would vary the order in which children see two models of the same square. Each child would point out where they could play with someone who prefers a different activity.',
+   'Try rotating roles in another subject and ask pupils whether their ideas influenced the group’s decision.'],
+  ['Children · Public spaces','Which playground layout helps children with different interests play together?',
+   'We would show children two models of the same square and ask where they could play with someone who enjoys a different activity.',
    'Children who found something to do together','One central court',41,'Several play areas',69,
    'Set up temporary play areas and observe how children of different ages use them.'],
-  ['Business management','What happens when the person connecting two teams is away?',
-   'BEMetrica would map requests between sales and operations. We would simulate the absence of the person linking the teams and test a second route for coordination.',
+  ['Business management','Can two teams keep working together when their main contact is away?',
+   'We would map how sales and operations handle requests. Then we would simulate a day without their usual contact and see what changes if a colleague can step in.',
    'Requests resolved on the same day','One point of contact',34,'Two trained contacts',78,
-   'Train a second person for the processes that rely most heavily on a single point of contact.']
+   'Train a second person and check how many requests the teams can handle during absences.']
  ]:[
 
-  ['Sanidad','¿Qué se pierde en el cambio de turno?',
-   'En una simulación hospitalaria, BEMetrica asignaría al azar dos formatos de relevo. El equipo entrante tendría que identificar tres tareas pendientes en cada parte ficticio.',
+  ['Sanidad','¿Sabe el siguiente turno qué tareas quedan pendientes?',
+   'Compararíamos dos formas de hacer el relevo en un hospital. ¿Con cuál identifica mejor el equipo las tres tareas pendientes, con un texto libre o con una lista?',
    'Relevos con las tres tareas identificadas','Parte de texto libre',62,'Parte con lista de tareas',84,
-   'Probar la lista en más turnos y medir también cuánto tiempo requiere completar el relevo.'],
-  ['Banca','¿Se entiende cuándo cambia una comisión?',
-   'Mostraríamos dos versiones de un contrato ficticio a grupos comparables. Cada persona elegiría en qué situaciones tendría que pagar una comisión y explicaría su elección.',
+   'Probar la lista en más turnos y medir también cuánto tiempo lleva hacer el relevo.'],
+  ['Banca','¿Saben los clientes cuándo tienen que pagar una comisión?',
+   'Dos grupos leerían las mismas condiciones, uno con ejemplos y otro sin ellos. Les pediríamos que identificaran en qué situaciones pagarían una comisión.',
    'Personas que identifican todos los supuestos','Cláusula original',46,'Cláusula con ejemplos',73,
-   'Reescribir los supuestos que generan más confusión y probar el nuevo texto con lectores de distintas edades.'],
-  ['Industria','¿Llegan las ideas del taller a ingeniería?',
-   'Seguiríamos propuestas de mejora desde el taller hasta la oficina técnica. Compararíamos dos circuitos de revisión y localizaríamos en qué paso se acumulan las esperas.',
+   'Reescribir los puntos que generan dudas y probarlos con lectores de distintas edades.'],
+  ['Industria','¿Qué ideas del taller se quedan sin respuesta?',
+   'Compararíamos cuánto tarda cada propuesta en recibir respuesta cuando se envía a un buzón común y cuando la recibe un responsable de sección.',
    'Propuestas con respuesta en siete días','Buzón compartido',38,'Responsable por sección',67,
-   'Ensayar la asignación por sección y comprobar si también mejora la calidad de las respuestas.'],
-  ['Atención al cliente','¿Por qué hay que contar el problema dos veces?',
-   'Simularíamos consultas que pasan de un chat a una llamada. Compararíamos cómo continúa la conversación cuando el segundo agente recibe el historial completo o un resumen de lo pendiente.',
+   'Probar un responsable por sección y comprobar si las respuestas también resultan más útiles para el taller.'],
+  ['Atención al cliente','¿Por qué tiene que repetir el cliente su problema?',
+   'Cuando una consulta pasa del chat al teléfono, ¿ayuda más leer el historial o un resumen? Mediríamos cuántas veces tiene que volver a explicarse el cliente en cada caso.',
    'Consultas que obligan a repetir el motivo','Historial completo',57,'Resumen de la consulta',24,
-   'Probar el resumen en las consultas más largas y revisar si se pierde algún detalle importante.'],
-  ['Educación · Aula','¿Quién se queda sin voz en un trabajo en grupo?',
-   'En una actividad de ciencias, compararíamos equipos que se organizan libremente con otros que rotan los papeles de coordinación, experimentación y presentación.',
+   'Probar el resumen en las consultas más largas y comprobar si el segundo agente tiene la información necesaria para resolverlas.'],
+  ['Educación · Aula','¿Participa todo el alumnado en el trabajo en grupo?',
+   'En una clase de ciencias, unos equipos elegirían sus tareas y otros se turnarían para dirigir el experimento y presentar los resultados. Contaríamos en cuántos equipos aporta una idea cada estudiante.',
    'Equipos donde todos aportan una idea','Reparto libre',49,'Papeles rotativos',76,
-   'Probar la rotación en otra asignatura y preguntar al alumnado si siente que sus ideas influyen en la decisión final.'],
-  ['Infancia · Espacio público','¿Para quién está pensado el parque?',
-   'En un taller municipal, presentaríamos dos maquetas de la misma plaza en distinto orden. Cada participante señalaría dónde jugaría con alguien que prefiere una actividad diferente.',
+   'Probar los turnos en otra asignatura y preguntar al alumnado si sus ideas influyeron en la decisión del grupo.'],
+  ['Infancia · Espacio público','¿Qué diseño de la plaza facilita que jueguen juntos niños con gustos distintos?',
+   'Mostraríamos dos maquetas de la misma plaza. Cada participante señalaría dónde podría jugar con alguien que disfruta de otra actividad.',
    'Participantes que encuentran un plan compartido','Una pista central',41,'Varias zonas de juego',69,
-   'Construir una versión temporal de las zonas de juego y observar cómo las usan niños de distintas edades.'],
-  ['Dirección de empresas','¿Qué pasa cuando falta quien conecta a dos equipos?',
-   'BEMetrica trazaría la red de consultas entre ventas y operaciones. Simularíamos la ausencia de la persona que conecta ambas áreas y probaríamos una segunda vía de coordinación.',
+   'Montar zonas de juego temporales y observar cómo las usan niños de distintas edades.'],
+  ['Dirección de empresas','¿Pueden dos equipos coordinarse si falta su persona de enlace?',
+   'Seguiríamos las consultas entre ventas y operaciones. Simularíamos un día sin su contacto habitual para ver qué cambia si otra persona puede tomar el relevo.',
    'Solicitudes resueltas en el mismo día','Un único enlace',34,'Dos enlaces formados',78,
-   'Priorizar la formación de una segunda persona en los procesos que más dependen de un único enlace.']
+   'Formar a una segunda persona y comprobar cuántas consultas resuelven los equipos durante las ausencias.']
  ];
  const modal=document.querySelector('#case'),by=id=>document.getElementById(id);
  const portraits=nodes.filter(n=>n.portrait);
@@ -146,7 +146,7 @@
  portraits.forEach(({el},i)=>{
   el.setAttribute('role','button');el.setAttribute('tabindex','0');
   el.setAttribute('aria-haspopup','dialog');
-  el.setAttribute('aria-label',(english?'Explore a case study in ':'Explorar ejemplo de ')+cases[i][0]);
+  el.setAttribute('aria-label',(english?'Explore a case study in ':'Abrir ejemplo de ')+cases[i][0]+'. '+cases[i][1]);
   const badge=document.createElementNS(svg.namespaceURI,'g');
   badge.setAttribute('class','badge');
   badge.setAttribute('transform','translate(36 -33)');
