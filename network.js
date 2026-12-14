@@ -56,8 +56,85 @@
   const label=playing?'Pausar animación':'Reproducir animación';
   button.title=label;button.setAttribute('aria-label',label);
   button.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(playing?'M4 3h4v14H4ZM12 3h4v14h-4Z':'M5 2L18 10L5 18Z')+'"/></svg>';
-  if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+  if(!modal.open&&playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
  }
+ const cases=[
+  ['Sanidad','¿Qué se pierde en el cambio de turno?',
+   'En una simulación hospitalaria, BEMetrica asignaría al azar dos formatos de relevo. El equipo entrante tendría que identificar tres tareas pendientes en cada parte ficticio.',
+   'Relevos con las tres tareas identificadas','Parte de texto libre',62,'Parte con lista de tareas',84,
+   'Probar la lista en más turnos y medir también cuánto tiempo requiere completar el relevo.'],
+  ['Banca','¿Se entiende cuándo cambia una comisión?',
+   'Mostraríamos dos versiones de un contrato ficticio a grupos comparables. Cada persona elegiría en qué situaciones tendría que pagar una comisión y explicaría su elección.',
+   'Personas que identifican todos los supuestos','Cláusula original',46,'Cláusula con ejemplos',73,
+   'Reescribir los supuestos que generan más confusión y probar el nuevo texto con lectores de distintas edades.'],
+  ['Industria','¿Llegan las ideas del taller a ingeniería?',
+   'Seguiríamos propuestas de mejora desde el taller hasta la oficina técnica. Compararíamos dos circuitos de revisión y localizaríamos en qué paso se acumulan las esperas.',
+   'Propuestas con respuesta en siete días','Buzón compartido',38,'Responsable por sección',67,
+   'Ensayar la asignación por sección y comprobar si también mejora la calidad de las respuestas.'],
+  ['Atención al cliente','¿Por qué hay que contar el problema dos veces?',
+   'Simularíamos consultas que pasan de un chat a una llamada. Compararíamos cómo continúa la conversación cuando el segundo agente recibe el historial completo o un resumen de lo pendiente.',
+   'Consultas que obligan a repetir el motivo','Historial completo',57,'Resumen de la consulta',24,
+   'Probar el resumen en las consultas más largas y revisar si se pierde algún detalle importante.'],
+  ['Educación · Aula','¿Quién se queda sin voz en un trabajo en grupo?',
+   'En una actividad de ciencias, compararíamos equipos que se organizan libremente con otros que rotan los papeles de coordinación, experimentación y presentación.',
+   'Equipos donde todos aportan una idea','Reparto libre',49,'Papeles rotativos',76,
+   'Probar la rotación en otra asignatura y preguntar al alumnado si siente que sus ideas influyen en la decisión final.'],
+  ['Infancia · Espacio público','¿Para quién está pensado el parque?',
+   'En un taller municipal, presentaríamos dos maquetas de la misma plaza en distinto orden. Cada participante señalaría dónde jugaría con alguien que prefiere una actividad diferente.',
+   'Participantes que encuentran un plan compartido','Una pista central',41,'Varias zonas de juego',69,
+   'Construir una versión temporal de las zonas de juego y observar cómo las usan niños de distintas edades.'],
+  ['Dirección de empresas','¿Qué pasa cuando falta quien conecta a dos equipos?',
+   'BEMetrica trazaría la red de consultas entre ventas y operaciones. Simularíamos la ausencia de la persona que conecta ambas áreas y probaríamos una segunda vía de coordinación.',
+   'Solicitudes resueltas en el mismo día','Un único enlace',34,'Dos enlaces formados',78,
+   'Priorizar la formación de una segunda persona en los procesos que más dependen de un único enlace.']
+ ];
+ const modal=document.querySelector('#case'),by=id=>document.getElementById(id);
+ const portraits=nodes.filter(n=>n.portrait);
+ let current=0,origin;
+ function showCase(index){
+  current=(index+cases.length)%cases.length;
+  const [sector,question,method,metric,a,x,b,y,decision]=cases[current];
+  for(const [id,value] of Object.entries({sector,question,method,metric,decision,position:(current+1)+' de '+cases.length}))by(id).textContent=value;
+  const avatar=portraits[current].el.cloneNode(true);
+  avatar.querySelector('.badge').remove();
+  avatar.querySelectorAll('circle[r="1.55"]').forEach(el=>el.removeAttribute('transform'));
+  avatar.querySelector('clipPath').id='caseClip';
+  avatar.querySelector('[clip-path]').setAttribute('clip-path','url(#caseClip)');
+  by('avatar').replaceChildren(...avatar.children);
+  modal.querySelectorAll('.row').forEach((row,i)=>{
+   const value=i?y:x;
+   row.querySelector('span').textContent=i?b:a;
+   row.querySelector('strong').textContent=value+' %';
+   row.style.setProperty('--value',value+'%');
+  });
+  modal.scrollTop=0;
+ }
+ svg.setAttribute('role','group');
+ svg.setAttribute('aria-label','Siete ejemplos de aplicación de BEMetrica');
+ by('explore').hidden=false;
+ portraits.forEach(({el},i)=>{
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  el.setAttribute('aria-haspopup','dialog');
+  el.setAttribute('aria-label','Explorar ejemplo de '+cases[i][0]);
+  const badge=document.createElementNS(svg.namespaceURI,'g');
+  badge.setAttribute('class','badge');
+  badge.setAttribute('transform','translate(36 -33)');
+  badge.innerHTML='<circle r="12" fill="#373be3" stroke="white" stroke-width="2.6"/><path d="M-5 0H5M0 -5V5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>';
+  el.append(badge);
+  function open(){
+   origin=el;showCase(i);modal.showModal();sync();
+  }
+  el.addEventListener('click',open);
+  el.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)open()}
+  });
+ });
+ by('back').onclick=()=>showCase(current-1);
+ by('next').onclick=()=>showCase(current+1);
+ by('dismiss').onclick=()=>modal.close();
+ modal.onclick=e=>{if(e.target===modal)modal.close()};
+ modal.onclose=()=>{origin.focus({preventScroll:true});sync()};
+
  button.onclick=()=>{playing=!playing;sync()};
  reduced.onchange=()=>{playing=!reduced.matches;sync()};
  document.addEventListener('visibilitychange',sync);
